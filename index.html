@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padaria do Zé - Pão fresquinho todos os dias</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --accent: #FFD700;
+            --light: #FFF8DC;
+            --dark: #3E2723;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: var(--secondary);
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 1rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .hero {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #ffc400;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .product-card ul {
+            list-style-position: inside;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary);
+            display: block;
+            margin: 1rem 0;
+        }
+
+        .about {
+            background-color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hours {
+            background-color: var(--light);
+            padding: 3rem 1rem;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hour-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .hour-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .contact {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background-color: #2c1a15;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: var(--accent);
+            margin: 0 0.5rem;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🍞 Padaria do Zé</div>
+        <div class="tagline">Pão fresquinho todos os dias desde 1985</div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Início</a></li>
+            <li><a href="#products">Produtos</a></li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#hours">Horários</a></li>
+            <li><a href="#contact">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Pão quentinho direto do forno para sua mesa</h1>
+        <p>Trabalhamos com os melhores ingredientes e tradição de família para oferecer os melhores pães, bolos e salgados da região.</p>
+        <a href="#products" class="btn">Conheça nossos produtos</a>
+    </section>
+
+    <section class="container" id="products">
+        <h2 class="section-title">Nossos Produtos</h2>
+        <div class="products">
+            <div class="product-card">
+                <h3>Pães</h3>
+                <ul>
+                    <li>Pão francês tradicional</li>
+                    <li>Pão de forma integral</li>
+                    <li>Pão de milho</li>
+                    <li>Pão de queijo</li>
+                    <li>Pão italiano</li>
+                    <li>Pão doce</li>
+                </ul>
+                <span class="price">A partir de R$ 0,50</span>
+                <button class="btn">Encomendar</button>
+            </div>
+
+            <div class="product-card">
+                <h3>Bolos</h3>
+                <ul>
+                    <li>Bolo de cenoura com cobertura</li>
+                    <li>Bolo de chocolate</li>
+                    <li>Bolo formigueiro</li>
+                    <li>Bolo de fubá</li>
+                    <li>Bolo de milho</li>
+                    <li>Bolo de coco</li>
+                </ul>
+                <span class="price">A partir de R$ 25,00</span>
+                <button class="btn">Encomendar</button>
+            </div>
+
+            <div class="product-card">
+                <h3>Salgados</h3>
+                <ul>
+                    <li>Coxinha de frango</li>
+                    <li>Enroladinho de salsicha</li>
+                    <li>Pastel (frito ou assado)</li>
+                    <li>Esfiha aberta</li>
+                    <li>Quibe</li>
+                    <li>Risoles</li>
+                </ul>
+                <span class="price">A partir de R$ 3,00</span>
+                <button class="btn">Encomendar</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre a Padaria do Zé</h2>
+            <div class="about-content">
+                <p>Fundada em 1985 por José Silva, a Padaria do Zé carrega a tradição de três gerações de família. Começamos em uma pequena casa no centro da cidade e hoje somos referência em qualidade e sabor na região.</p>
+                <p>Nossa missão é levar o melhor pão e produtos de padaria diretamente para sua mesa, com muito carinho e tradição. Todos os nossos produtos são preparados diariamente com ingredientes selecionados e muito amor.</p>
+                <p>Venha conhecer nosso espaço acolhedor e provar o verdadeiro sabor da tradição!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="hours" id="hours">
+        <div class="container">
+            <h2 class="section-title">Horários de Funcionamento</h2>
+            <div class="hours-grid">
+                <div class="hour-card">
+                    <h3>Segunda a Sexta</h3>
+                    <p>05:00 - 20:00</p>
+                    <p>Pães frescos a partir das 05:00</p>
+                </div>
+                <div class="hour-card">
+                    <h3>Sábado</h3>
+                    <p>05:00 - 21:00</p>
+                    <p>Almoço especial aos sábados</p>
+                </div>
+                <div class="hour-card">
+                    <h3>Domingo</h3>
+                    <p>06:00 - 18:00</p>
+                    <p>Horário especial para família</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-info">
+                <p>📍 Rua das Flores, 123 - Centro</p>
+                <p>📞 (11) 99999-9999</p>
+                <p>✉️ contato@padariadoze.com.br</p>
+                <p>📦 Faça seu pedido com antecedência para retirada</p>
+            </div>
+            <a href="tel:+5511999999999" class="btn">Ligue Agora</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Padaria do Zé. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">WhatsApp</a>
+            </div>
+            <p>Feito com ❤️ para nossa comunidade</p>
+        </div>
+    </footer>
+</body>
+</html>

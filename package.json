@@ -1,0 +1,21 @@
+{
+  "name": "padaria-landing-page",
+  "version": "1.0.0",
+  "description": "Landing page para padaria",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve ."
+  },
+  "dependencies": {
+    "serve": "^14.2.0"
+  },
+  "keywords": [
+    "padaria",
+    "landing-page",
+    "html",
+    "css"
+  ],
+  "author": "Padaria do Zé",
+  "license": "MIT"
+}
